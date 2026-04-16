@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title> tere liye 💖</title>
+
+<style>
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #ffe6f0;
+    font-family: Arial;
+    flex-direction: column;
+}
+
+#btn {
+    padding: 15px 30px;
+    font-size: 20px;
+    background: pink;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#heart {
+    width: 100px;
+    height: 100px;
+    background: pink;
+    position: relative;
+    transform: rotate(-45deg);
+    margin-top: 20px;
+    display: none;
+}
+
+#heart:before, #heart:after {
+    content: "";
+    width: 100px;
+    height: 100px;
+    background: pink;
+    position: absolute;
+    border-radius: 50%;
+}
+
+#heart:before {
+    top: -50px;
+    left: 0;
+}
+
+#heart:after {
+    left: 50px;
+    top: 0;
+}
+
+#text {
+    margin-top: 25px;
+    font-size: 20px;
+    color: #d63384;
+    text-align: center;
+    max-width: 300px;
+}
+</style>
+
+</head>
+
+<body>
+
+<button id="btn" onclick="nextStep()">For You 💌</button>
+
+<div id="heart"></div>
+
+<div id="text"></div>
+
+<script>
+let step = 0;
+
+function nextStep() {
+    let text = document.getElementById("text");
+    let heart = document.getElementById("heart");
+    let btn = document.getElementById("btn");
+
+    step++;
+
+    if(step == 1){
+        heart.style.display = "block";
+        text.innerHTML = "Ak nat bolu";
+    }
+    else if(step == 2){
+        text.innerHTML = "Aisa bolna to nahi chhahiye lekin bol raha ki";
+    }
+    else if(step == 3){
+        text.innerHTML = "Dil se bol raha tu na mere life me vo hai jo koi jagah nahi le sakta";
+    }
+    else if(step == 4){
+        text.innerHTML = "tu na";
+    }
+    else if(step == 5){
+        text.innerHTML = "bol du???????";
+    }
+    else if(step == 6){
+        text.innerHTML = "Tu na bahut bada wala randi baj hai tere jesa bhadwa mene apne tife me aaj tak nahi dekha tu😁 chusega mera tu bata bolne me achha to nahi lag raha lekin tu laude jesa dikhta hai";
+        btn.innerHTML = "Again 💌";
+        step = 0;
+    }
+}
+</script>
+
+</body>
+</html>
